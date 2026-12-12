@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Lawu — Labirin Kabut Cetho</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0a0810; color: #ffe9c9;
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #wrap { text-align: center; padding: 8px; box-sizing: border-box; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  canvas {
+    display: block;
+    width: min(98vw, calc(96vh * 1.6));
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,180,84,0.25);
+    background: #14101e;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" aria-label="Lentera Lawu maze game"></canvas>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
