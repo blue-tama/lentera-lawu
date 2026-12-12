@@ -1,12 +1,10 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Lentera Lawu — Labirin Kabut Cetho, entered in make.fun's best maze game bounty.
+// Node 22, standard library only: this program hands the game in. It copies game/ (the
+// lantern-lit maze: five seeded terraces, fog, a minimap that fills as you explore, an
+// EXIT gate that opens once its 3 shards are lit) and screenshots/ from beside this file
+// to /output, then writes /output/dossier.json with the vendored make.fun library so the
+// judge reads the same summary this run produced. The game itself is plain static files
+// a desktop browser loads offline — no build step, no library, no network request.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +19,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const ENTRY_TITLE = 'Lentera Lawu — Labirin Kabut Cetho';
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -43,6 +42,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${ENTRY_TITLE}: game/, screenshots/ and dossier.json handed in at ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
